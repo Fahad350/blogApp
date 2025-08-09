@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include ("./partials/head") %>
+    <title>Add New Blog</title>
+  </head>
+  <body>
+    <%- include("./partials/nav") %>
+    <div class="top mt-3">
+      <center><h1>Add Your New Blog</h1></center>
+    </div>
+    <div class="container mt-5">
+      <form action="/blog" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label mb-3">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            aria-describedby="title"
+          />
+        </div>
+
+        <label for="floatingTextarea">Body</label>
+        <div class="form-body">
+          <textarea class="form-control mt-2" name="body" id="body"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="coverImage" class="form-label mt-3">Cover Image</label>
+          <input
+            type="file"
+            class="form-control"
+            id="coverImage"
+            name="coverImage"
+            aria-describedby="coverImage"
+          />
+        </div>
+        <button type="submit" class="btn btn-primary mb-4">Submit</button>
+      </form>
+    </div>
+
+    <%- include ("./partials/script")%> <%- include("./partials/footer") %>
+  </body>
+</html>

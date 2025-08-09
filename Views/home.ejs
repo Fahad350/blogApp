@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include ("./partials/head") %>
+    <title>Home Page</title>
+  </head>
+  <body>
+    <%- include("./partials/nav") %> <% if (locals.user) { %>
+    <h1>Blogs</h1>
+
+    <% } else { %>
+    <center>
+      <h2>
+        Please Create Account! if you already have an Account then Sign in..
+      </h2>
+
+      <div class="container mt-3">
+        <div class="card" style="width: 48rem">
+          <div class="card-body">
+            <h5 class="card-title">All Blogs</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <a href="/" class="btn btn-primary">Visit Blogs</a>
+          </div>
+        </div>
+      </div>
+    </center>
+    <% } %>
+
+    <div class="container mt-3">
+      <div class="row row-cols-3">
+        <% blogs.forEach(blog => { %>
+        <div class="col">
+          <div class="card mt-3" style="width: 18rem">
+            <img
+              src="<%= blog.coverImageURL %>"
+              class="card-img-top"
+              alt="..."
+            />
+            <div class="card-body">
+              <h5 class="card-title"><%= blog.title %></h5>
+              <center>
+                <a href="/blog/<%= blog._id %>" class="btn btn-primary"
+                  >See More</a
+                >
+              </center>
+            </div>
+          </div>
+        </div>
+
+        <% }) %>
+      </div>
+    </div>
+    <%- include ("./partials/script")%> <%- include("./partials/footer") %>
+  </body>
+</html>
